@@ -1,0 +1,48 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Print styles for receipt */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  
+  #receipt-content,
+  #receipt-content * {
+    visibility: visible;
+  }
+  
+  #receipt-content {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+  }
+  
+  .print\:hidden {
+    display: none !important;
+  }
+  
+  .print\:p-6 {
+    padding: 1.5rem !important;
+  }
+  
+  /* Ensure proper page breaks */
+  .print\:break-inside-avoid {
+    break-inside: avoid;
+  }
+  
+  /* Optimize colors for printing */
+  .bg-blue-50 {
+    background-color: #f8f9ff !important;
+  }
+  
+  .bg-green-50 {
+    background-color: #f8fff9 !important;
+  }
+  
+  .bg-yellow-50 {
+    background-color: #fffef8 !important;
+  }
+}
